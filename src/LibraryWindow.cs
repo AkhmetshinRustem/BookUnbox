@@ -15,7 +15,7 @@ internal sealed class LibraryWindow : Form
     private readonly StatusLabel status = new StatusLabel { AutoSize = true };
     private readonly DataGridView results = new DataGridView { Dock = DockStyle.Fill, AccessibleName = UiText.T("Результаты поиска") };
     private readonly Button search = new Button(), previous = new Button(), next = new Button(), details = new Button(),
-        toggle = new Button(), export = new Button(), basket = new Button();
+        toggle = new Button(), export = new Button(), basket = new Button(), about = new Button();
     private readonly HashSet<Book> selected = new HashSet<Book>();
     private List<Book> matches = new List<Book>();
     private Catalog catalog;
@@ -89,6 +89,8 @@ internal sealed class LibraryWindow : Form
         interfaceLanguage.Items.AddRange(new object[] { UiText.T("Системный язык"), "Русский", "English" });
         interfaceLanguage.SelectedIndex = UiText.Language;
         filters.Controls.Add(interfaceLanguage);
+        Configure(about, UiText.T("&О программе"), delegate { ShowAbout(); });
+        filters.Controls.Add(about);
         var footer = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, ColumnCount = 2, TabIndex = 5 };
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -458,6 +460,7 @@ internal sealed class LibraryWindow : Form
             toggle.Text = UiText.T("&Отметить / снять");
             toggle.AccessibleDescription = UiText.T("Пробел в списке книг");
             basket.Text = UiText.T("Выбранные &книги");
+            about.Text = UiText.T("&О программе");
             export.Text = UiText.T("Экспорт");
             export.AccessibleName = UiText.T("Экспорт контрол плюс эс");
             foreach (DataGridViewRow row in results.Rows)
@@ -626,6 +629,46 @@ internal sealed class LibraryWindow : Form
         results.Focus();
     }
 
+    private void ShowAbout()
+    {
+        using (var dialog = new Form { Text = UiText.T("О программе"), Size = new Size(560, 290),
+            MinimumSize = new Size(400, 250), StartPosition = FormStartPosition.CenterParent })
+        using (var layout = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16),
+            FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true })
+        using (var version = new Label { Text = "BookUnbox " + Application.ProductVersion, AutoSize = true,
+            Margin = new Padding(3, 3, 3, 12) })
+        using (var github = new Button())
+        using (var copyright = new Label { Text = "© 2026 Akhmetshin Rustem", AutoSize = true,
+            Margin = new Padding(3, 8, 3, 12) })
+        using (var close = new Button())
+        {
+            Configure(github, "AkhmetshinRustem · GitHub", delegate {
+                try
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo {
+                        FileName = "https://github.com/AkhmetshinRustem?tab=repositories",
+                        UseShellExecute = true
+                    });
+                }
+                catch (Exception error)
+                {
+                    ShowText(UiText.T("Не удалось открыть ссылку"), error.Message);
+                }
+            });
+            github.AccessibleDescription = UiText.T("Открывает список репозиториев в браузере");
+            Configure(close, UiText.T("&Закрыть"), delegate { dialog.Close(); });
+            close.DialogResult = DialogResult.Cancel;
+            layout.Controls.Add(version);
+            layout.Controls.Add(github);
+            layout.Controls.Add(copyright);
+            layout.Controls.Add(close);
+            dialog.Controls.Add(layout);
+            dialog.CancelButton = close;
+            dialog.ActiveControl = github;
+            StyleDialog(dialog);
+            dialog.ShowDialog(this);
+        }
+    }
     private void ShowBook()
     {
         var book = Current();
@@ -773,4 +816,3 @@ internal sealed class LibraryWindow : Form
         }
     }
 }
-

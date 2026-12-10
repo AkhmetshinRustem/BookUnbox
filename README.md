@@ -14,7 +14,7 @@ BookUnbox is a portable desktop catalog for people who keep a local ebook collec
 
 ## Download and run
 
-Download [BookUnbox 1.0 for Windows](downloads/BookUnbox-1.0-windows.zip), extract it, and place BookUnbox.exe beside your INPX index and ZIP archives. Run the EXE and wait for the catalog to load. If there are multiple indexes, select one.
+Download [BookUnbox 1.0.1 for Windows](downloads/BookUnbox-1.0.1-windows.zip), extract it, and place BookUnbox.exe beside your INPX index and ZIP archives. Run the EXE and wait for the catalog to load. If there are multiple indexes, select one.
 
 The application supports the Flibusta FB2 INPX layout. It expects a ZIP archive with the same base name as each INP section. The catalog is loaded into memory at startup. Updating the index or adding archives requires a restart.
 
@@ -25,6 +25,8 @@ The application supports the Flibusta FB2 INPX layout. It expects a ZIP archive 
 - Sufficient RAM for the index and write access beside the EXE for exported books and saved preferences.
 
 The executable is unsigned. Windows may show an unknown-publisher or reputation warning. Check the download's SHA-256 against [SHA256SUMS.txt](downloads/SHA256SUMS.txt). A checksum verifies file integrity.
+
+The About dialog links to GitHub repositories of the author.
 
 ## Keyboard
 
@@ -43,4 +45,3 @@ The script uses the system .NET Framework C# compiler. Output is build/BookUnbox
 ## License
 
 [GNU GPL version 3 only](LICENSE), SPDX identifier GPL-3.0-only. Copyright © 2026 Ахметшин Рустем. The project license covers its code, icon, and documentation. Books and library indexes are subject to their own rights and terms.
-

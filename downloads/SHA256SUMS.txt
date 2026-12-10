@@ -1,1 +1,1 @@
-61529dd25c41f2e45368b100d7e8d388895ebfd25bfbe9e761791e20d38ddee2  BookUnbox-1.0-windows.zip
+c0f965a8a1b95ad5703d9f4a6afa3c91c995f7baec87049cd9ea649772d8fa9f  BookUnbox-1.0.1-windows.zip

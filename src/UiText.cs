@@ -18,6 +18,10 @@ internal static class UiText
 
     private static readonly Dictionary<string, string> EnglishText = new Dictionary<string, string>
     {
+        { "&О программе", "&About" },
+        { "О программе", "About" },
+        { "Открывает список репозиториев в браузере", "Opens the list of repositories in your browser" },
+        { "Не удалось открыть ссылку", "Could not open the link" },
         { "Результаты поиска", "Search results" },
         { "&Поиск", "&Search" },
         { "Автор, название или жанр", "Author, title or genre" },
