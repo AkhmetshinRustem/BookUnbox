@@ -1,0 +1,12 @@
+build/
+Books/
+Library.theme
+Library.language
+Library.font
+*.inpx
+*.pdb
+*.pfx
+*.p12
+*.key
+AGENTS.md
+CHANGELOG.md
